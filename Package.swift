@@ -12,8 +12,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SOLO",
-            url: "https://cdn.projectsolo.ai/ios/2.2.1/SOLO.xcframework.zip",
-            checksum: "97349d6589f23ada8cd4321e9c74f41a0686d85e54f355f5280a386d950b2a82"
+            url: "https://cdn.projectsolo.ai/ios/2.2.2/SOLO.xcframework.zip",
+            checksum: "b97b6f88ab522b603b2c2f23077670f5eb5633ef0d5db21562f316ab6321466c"
         ),
     ]
 )

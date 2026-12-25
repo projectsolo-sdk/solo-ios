@@ -2,6 +2,21 @@
 
 Each release of the SOLO iOS package is listed here, newest first.
 
+## 2.2.2
+
+Keeps downloaded models between app launches. The API is the same as in 2.2.1.
+
+- In 2.0.0 to 2.2.1, the first preparation after each app launch could delete the models
+  that were already downloaded and download them again (about 34 MB). Without a network
+  connection it then failed. Update if your app lets the SDK download the models; apps
+  that ship the complete `SOLOResources` folder were not affected.
+- The README now lists two settings your app target needs: the camera permission text
+  (`NSCameraUsageDescription`), and no x86_64 in simulator builds.
+- Known issue: on iOS 18 and later many Simplified Chinese characters, and a few
+  Traditional ones, still show as an empty box, and so does part of a keycap emoji.
+- The models are unchanged, so a `SOLOResources` folder from 2.2.1 keeps working.
+- Install with `from: "2.2.2"`.
+
 ## 2.2.1
 
 Fixes for the verification screens. The API is the same as in 2.2.0.

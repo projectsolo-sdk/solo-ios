@@ -12,7 +12,7 @@ repository's URL, or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/projectsolo-sdk/solo-ios.git", from: "2.2.1"),
+    .package(url: "https://github.com/projectsolo-sdk/solo-ios.git", from: "2.2.2"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -23,12 +23,21 @@ targets: [
 
 then `import SOLO`.
 
-`from: "2.2.1"` accepts 2.2.1 and any later 2.x release, up to but not including
+`from: "2.2.2"` accepts 2.2.2 and any later 2.x release, up to but not including
 3.0.0. If your app's requirement names a 1.x version (or a `1.0.0-alpha` preview),
 replace it with the one above; see [CHANGELOG.md](CHANGELOG.md) for what changed in 2.0.0.
 
 Requirements: iOS 16 or later, on arm64 (devices and Apple silicon simulators), and a
 physical device for capture.
+
+Your app target needs two settings:
+
+- **Camera permission text.** Add `NSCameraUsageDescription` to your app's `Info.plist`:
+  the sentence people read when the SDK asks for the camera. Without it, iOS ends your
+  app when the scan starts.
+- **No x86_64 simulator build.** The framework is arm64 only, so a simulator build that
+  also compiles x86_64, as a Release build does by default, fails. In the build settings,
+  set `EXCLUDED_ARCHS[sdk=iphonesimulator*]` (**Excluded Architectures**) to `x86_64`.
 
 ## Preparation
 
@@ -93,7 +102,7 @@ To make the first scan work without downloading, ship the models with your app:
 1. Download `SOLOResources.zip` for **exactly the SDK version you use**:
    `https://cdn.projectsolo.ai/ios/<version>/SOLOResources.zip`
    (for this version,
-   `https://cdn.projectsolo.ai/ios/2.2.1/SOLOResources.zip`).
+   `https://cdn.projectsolo.ai/ios/2.2.2/SOLOResources.zip`).
    Its SHA-256 is published beside it as `SOLOResources.zip.checksum`.
 2. Unzip it. It holds one folder, `SOLOResources`.
 3. Drag the `SOLOResources` folder into your app target in Xcode and choose
