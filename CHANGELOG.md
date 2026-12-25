@@ -2,6 +2,20 @@
 
 Each release of the SOLO iOS package is listed here, newest first.
 
+## 2.2.1
+
+Fixes for the verification screens. The API is the same as in 2.2.0.
+
+- A partner display name in another script (for example Arabic, Hebrew, Thai or
+  Devanagari) or with emoji now shows its characters. This was the known issue in 2.2.0.
+- On a small iPhone, or with larger text, a tap on Agree or Decline on the consent
+  screen could open the Terms or Privacy page instead: a link that had scrolled out of
+  view still took the tap.
+- Known issue: on iOS 18 and later many Simplified Chinese characters, and a few
+  Traditional ones, still show as an empty box, and so does part of a keycap emoji.
+- The models are unchanged, so a `SOLOResources` folder from 2.2.0 keeps working.
+- Install with `from: "2.2.1"`.
+
 ## 2.2.0
 
 Fixes capture on iPhones whose front camera is mounted in portrait, and gives two
